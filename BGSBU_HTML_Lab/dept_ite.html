@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of ITE | BGSBU Rajouri</title>
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --card-bg: rgba(17, 25, 40, 0.72);
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-emerald: #10b981;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-glow: rgba(0, 242, 254, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background Orbs */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.45;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, var(--accent-blue), transparent);
+            top: -80px;
+            left: -80px;
+        }
+
+        .orb-2 {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, var(--accent-emerald), transparent);
+            bottom: -100px;
+            right: -80px;
+            animation-delay: -6s;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(40px, 50px) scale(1.12);
+            }
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 8%;
+            background: rgba(7, 11, 20, 0.8);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 90px 8% 70px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid var(--border-glow);
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeDown 0.8s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            animation: fadeUp 0.9s ease forwards;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 0 auto 32px;
+            color: var(--text-muted);
+            font-size: 1.08rem;
+            animation: fadeUp 1.1s ease forwards;
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeUp 1.3s ease forwards;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #04101c;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.6);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 242, 254, 0.08);
+        }
+
+        /* Stats Bar */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 0 8% 60px;
+        }
+
+        .stat-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-glow);
+        }
+
+        .stat-box h2 {
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            margin-bottom: 4px;
+        }
+
+        .stat-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
+        section {
+            padding: 50px 8%;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 28px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, var(--accent-cyan), var(--accent-emerald));
+        }
+
+        .section-sub {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 26px;
+            backdrop-filter: blur(14px);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .glass-card:hover::after {
+            left: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-glow);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .glass-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .glass-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+        }
+
+        /* Labs Table */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        th {
+            background: rgba(0, 242, 254, 0.08);
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding: 28px 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(4, 7, 14, 0.9);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .student-badge {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Reveal on Scroll Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print Friendly Styling for Lab File Printout */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+            }
+
+            .bg-orb,
+            .cta-group,
+            nav {
+                display: none !important;
+            }
+
+            .glass-card,
+            .stat-box,
+            .table-wrapper {
+                background: #fff !important;
+                border: 1px solid #333 !important;
+                box-shadow: none !important;
+                color: #000 !important;
+            }
+
+            .hero h1 span,
+            .stat-box h2,
+            th,
+            .student-badge {
+                color: #000 !important;
+                -webkit-text-fill-color: #000 !important;
+            }
+
+            .glass-card p,
+            .hero p,
+            .section-sub,
+            .stat-box p,
+            footer {
+                color: #222 !important;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <nav>
+        <div class="logo">BGSBU // Dept. of ITE</div>
+        <ul class="nav-links">
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#labs">Laboratories</a></li>
+            <li><a href="#vision">Research & AI</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="badge">School of Engineering & Technology • Rajouri, J&K</div>
+        <h1>Department of <span>Information Technology & Engineering</span></h1>
+        <p>Empowering next-generation engineers in Artificial Intelligence, Machine Learning, Cloud Computing, and
+            Full-Stack Systems at Baba Ghulam Shah Badshah University.</p>
+        <div class="cta-group">
+            <a href="#programs" class="btn btn-primary">Explore B.Tech Programs</a>
+            <button onclick="window.print()" class="btn btn-outline">Print Lab Output (PDF)</button>
+        </div>
+    </header>
+
+    <div class="stats-grid reveal">
+        <div class="stat-box">
+            <h2>2</h2>
+            <p>Flagship B.Tech Streams</p>
+        </div>
+        <div class="stat-box">
+            <h2>6+</h2>
+            <p>Specialized Computing Labs</p>
+        </div>
+        <div class="stat-box">
+            <h2>AI & ML</h2>
+            <p>Core Research Focus</p>
+        </div>
+        <div class="stat-box">
+            <h2>100%</h2>
+            <p>Project-Based Learning</p>
+        </div>
+    </div>
+
+    <section id="programs" class="reveal">
+        <h2 class="section-title">Academic Programs Offered</h2>
+        <p class="section-sub">Industry-aligned undergraduate engineering degrees designed for modern software and AI
+            careers.</p>
+        <div class="cards-grid">
+            <div class="glass-card">
+                <span class="card-tag">B.Tech • 4 Years</span>
+                <h3>Artificial Intelligence & Machine Learning</h3>
+                <p>Deep focus on Neural Networks, Deep Learning, Data Structures, Python Programming, Computer Vision,
+                    and Intelligent Systems.</p>
+            </div>
+            <div class="glass-card">
+                <span class="card-tag">B.Tech • 4 Years</span>
+                <h3>Information Technology & Engineering</h3>
+                <p>Comprehensive foundation in Operating Systems, Computer Networks, Database Management, Cybersecurity,
+                    and Web Technologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="labs" class="reveal">
+        <h2 class="section-title">Departmental Laboratories</h2>
+        <p class="section-sub">Hands-on infrastructure supporting coursework from first-year fundamentals to final-year
+            AI research.</p>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Laboratory Name</th>
+                        <th>Core Technologies & Tools</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ESC-AIML-133</strong></td>
+                        <td>Computer Fundamentals Lab</td>
+                        <td>PC Architecture, MS-DOS, Office Automation, HTML5 & CSS3</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PCC-AIML-201</strong></td>
+                        <td>Artificial Intelligence & Python Lab</td>
+                        <td>Python, NumPy, Pandas, Scikit-Learn, TensorFlow</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PCC-ITE-304</strong></td>
+                        <td>Computer Networks & Security Lab</td>
+                        <td>Network Topologies, Cisco Packet Tracer, Linux Administration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PCC-ITE-308</strong></td>
+                        <td>Database & Web Engineering Lab</td>
+                        <td>SQL, MongoDB, JavaScript, REST APIs, Git & GitHub</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="vision" class="reveal">
+        <h2 class="section-title">Innovation & Student Ecosystem</h2>
+        <p class="section-sub">Fostering hackathons, open-source development, and real-world problem solving.</p>
+        <div class="cards-grid">
+            <div class="glass-card">
+                <span class="card-tag">Innovation</span>
+                <h3>Smart India Hackathon Cell</h3>
+                <p>Active student teams building AI telemetry, agritech, and smart governance solutions for
+                    national-level competitions.</p>
+            </div>
+            <div class="glass-card">
+                <span class="card-tag">Coding Culture</span>
+                <h3>Developer & AI Community</h3>
+                <p>Regular workshops on Git, Competitive Programming, Cloud Deployment, and Research Paper writing under
+                    faculty mentorship.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>© 2026 Dept. of Information Technology & Engineering, BGSBU Rajouri</div>
+        <div>Created by <span class="student-badge">Rudra Gupta</span> • B.Tech 1st Sem (AI & ML)</div>
+    </footer>
+
+    <script>
+        // Smooth Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < windowHeight - 60) {
+                    el.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    </script>
+</body>
+
+</html>
